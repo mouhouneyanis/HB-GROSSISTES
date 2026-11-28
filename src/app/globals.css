@@ -1,26 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Palette officielle H - Men's Fashion Wholesale */
+  --brand-black: #0a0a0a;        /* Fond noir profond du logo */
+  --brand-surface: #141414;      /* Noir légèrement éclairci pour les cartes */
+  --brand-border: #29221c;       /* Bordure sombre aux reflets bronze */
+  --brand-orange: #e86a17;       /* Orange cuivré principal du "H" */
+  --brand-gold: #f59e0b;         /* Reflet doré des ornements et de la couronne */
+  --brand-cream: #fafaf9;        /* Blanc cassé des textes principaux */
+  --brand-muted: #a8a29e;        /* Gris chaud pour les détails secondaires */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-black);
+  color: var(--brand-cream);
 }
