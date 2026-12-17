@@ -2,10 +2,8 @@ import { ProductCategory, WholesaleProduct } from "@/app/types/product";
 
 export const CATEGORIES: ProductCategory[] = [
   "Tout",
-  "Gros",
-  "Détail",
   "Ensembles",
-  "les vestes",
+  "Les Vestes",
   "T-Shirts & Polos",
 ];
 
@@ -58,7 +56,7 @@ export const wholesaleProducts: WholesaleProduct[] = [
     id: "3",
     slug: "les vestes",
     name: "les vestes",
-    category: "les vestes",
+    category: "Les Vestes",
     saleType: "Gros & Détail",
     sku: "H-SW-12",
     moq: 12,

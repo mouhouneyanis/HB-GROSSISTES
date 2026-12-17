@@ -38,10 +38,6 @@ export default function HomePage() {
     return products.filter((product) => {
       const matchesCategory =
   selectedCategory === "Tout" ||
-  (selectedCategory === "Gros" &&
-    (product.saleType === "Gros" || product.saleType === "Gros & Détail")) ||
-  (selectedCategory === "Détail" &&
-    (product.saleType === "Détail" || product.saleType === "Gros & Détail")) ||
   product.category === selectedCategory;
 
       const query = searchQuery.trim().toLowerCase();
@@ -87,7 +83,7 @@ export default function HomePage() {
               <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 HB Grossiste :{" "}
                 <span style={{ color: "var(--brand-orange)" }}>
-                  Vêtements, Ensembles &amp; Chaussures
+                  Vêtements, Ensembles &amp;
                 </span>
               </h1>
 
@@ -96,18 +92,16 @@ export default function HomePage() {
                 style={{ color: "var(--brand-muted)" }}
               >
                 Cliquez sur un article pour le mettre en avant, parcourez ses
-                photos, sélectionnez une ou plusieurs tailles, choisissez le
-                mode <strong>Gros (min. 50)</strong> ou{" "}
-                <strong>Détail (1 pc)</strong> puis validez votre commande.
+                photos, sélectionnez une ou plusieurs tailles,
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                 {[
-                  "Gros dès 50 pcs (أسعار الجملة)",
                   "Détail dès 1 pc",
                   "Multi-tailles & carrousel",
                   "Commande directe WhatsApp",
-                ].map((badge) => (
+                ]
+                .map((badge) => (
                   <div
                     key={badge}
                     className="rounded-xl border px-3 py-2 text-center font-medium"

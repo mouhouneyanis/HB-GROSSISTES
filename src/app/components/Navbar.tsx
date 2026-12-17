@@ -47,39 +47,68 @@ export default function Navbar({ searchQuery, onSearchChange }: NavbarProps) {
           </div>
         </Link>
 
-        {/* Barre de recherche */}
-        <div className="relative w-full sm:max-w-md">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Rechercher un ensemble, chaussures, réf (SKU)..."
-            className="w-full rounded-xl border py-2.5 pl-4 pr-10 text-sm outline-none transition"
+        {/* Barre de recherche + Icône accès gestion articles (/admin) */}
+        <div className="flex w-full items-center gap-2.5 sm:w-auto sm:flex-1 sm:justify-end">
+          <div className="relative w-full sm:max-w-md">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Rechercher un ensemble, chaussures, réf (SKU)..."
+              className="w-full rounded-xl border py-2.5 pl-4 pr-10 text-sm outline-none transition"
+              style={{
+                backgroundColor: "var(--brand-surface)",
+                borderColor: searchQuery
+                  ? "var(--brand-orange)"
+                  : "var(--brand-border)",
+                color: "var(--brand-cream)",
+              }}
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => onSearchChange("")}
+                aria-label="Effacer la recherche"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold"
+                style={{ color: "var(--brand-orange)" }}
+              >
+                ✕
+              </button>
+            ) : (
+              <span
+                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"
+                style={{ color: "var(--brand-gold)" }}
+              >
+                🔍
+              </span>
+            )}
+          </div>
+
+          <Link
+            href="/admin"
+            title="Connexion gestion des articles"
+            aria-label="Connexion gestion des articles"
+            className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border transition hover:scale-105"
             style={{
               backgroundColor: "var(--brand-surface)",
-              borderColor: searchQuery
-                ? "var(--brand-orange)"
-                : "var(--brand-border)",
-              color: "var(--brand-cream)",
+              borderColor: "var(--brand-border)",
+              color: "var(--brand-gold)",
             }}
-          />
-          {searchQuery ? (
-            <button
-              type="button"
-              onClick={() => onSearchChange("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold"
-              style={{ color: "var(--brand-orange)" }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
             >
-              ✕
-            </button>
-          ) : (
-            <span
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"
-              style={{ color: "var(--brand-gold)" }}
-            >
-              🔍
-            </span>
-          )}
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </Link>
         </div>
       </div>
     </header>

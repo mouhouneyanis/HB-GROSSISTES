@@ -1,10 +1,8 @@
 export type ProductCategory =
   | "Tout"
-  | "Gros"
-  | "Détail"
   | "Ensembles"
   | "Chaussures"
-  | "les vestes"
+  | "Les Vestes"
   | "T-Shirts & Polos"
   | "Pantalons & Jeans";
 
